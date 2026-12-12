@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MEWTOOTH</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-shell">
+      <header class="top-bar">
+        <button
+          id="brand-home-btn"
+          class="brand-btn"
+          type="button"
+          title="Open MeowStreets"
+          aria-label="Open MeowStreets"
+        >
+          <img
+            src="../assets/icons/mewtooth-icon-96.png"
+            width="16"
+            height="16"
+            alt=""
+            aria-hidden="true"
+          />
+          <span class="brand-name">MEWTOOTH</span>
+        </button>
+
+        <div class="header-actions">
+          <button
+            id="open-settings-btn"
+            class="icon-btn"
+            type="button"
+            title="MEWTOOTH Settings"
+            aria-label="MEWTOOTH Settings"
+          >
+            ⚙
+          </button>
+        </div>
+      </header>
+
+      <div id="status-banner" class="status-banner hidden" role="status">
+        <span id="status-banner-text"></span>
+        <button id="missing-key-settings-btn" class="banner-link hidden" type="button">
+          Enter an API key in settings
+        </button>
+        <button id="permission-action-btn" class="refresh-btn hidden" type="button">
+          Grant Access
+        </button>
+      </div>
+
+      <main id="tracker-view" class="tracker-view">
+        <button
+          id="mews-link-btn"
+          class="panel mews-card mews-btn"
+          type="button"
+          title="Open Mews on MeowStreets"
+        >
+          <span class="mews-label">Mews</span>
+          <span id="mews-count" class="mews-value">0 unread mews</span>
+        </button>
+
+        <div class="top-row">
+          <button
+            id="profile-card"
+            class="panel top-card profile-card"
+            type="button"
+            title="Open your cat on MeowStreets"
+          >
+            <span class="profile-title-row">
+              <span id="cat-name" class="cat-name">Stray Cat</span>
+              <span id="cat-status" class="status-pill status-healthy" title="Current status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="cat-status-text">on the prowl</span>
+              </span>
+            </span>
+            <span id="activity-list" class="activity-list"></span>
+          </button>
+
+          <button
+            id="wallet-card"
+            class="panel top-card wallet-card"
+            type="button"
+            title="Open Feline Bank"
+          >
+            <span class="wallet-label">CASH</span>
+            <span id="wallet-cash" class="wallet-cash">$0</span>
+            <span id="wallet-bank" class="wallet-bank">Bank $0</span>
+          </button>
+        </div>
+
+        <section class="panel bars-card" aria-label="Vital Bars">
+          <div class="bar-row" data-bar="energy">
+            <div class="bar-track">
+              <div id="energy-fill" class="bar-fill bar-fill-energy" style="width: 0%"></div>
+              <button id="energy-link-btn" class="bar-name-btn" type="button" title="Open Cat Tree">Energy</button>
+              <span id="energy-inner-right" class="bar-time"></span>
+            </div>
+            <span id="energy-values" class="bar-ratio">0 / 100</span>
+          </div>
+          <div class="bar-row" data-bar="nerve">
+            <div class="bar-track">
+              <div id="nerve-fill" class="bar-fill bar-fill-nerve" style="width: 0%"></div>
+              <button id="nerve-link-btn" class="bar-name-btn" type="button" title="Open Crimes">Nerve</button>
+              <span id="nerve-inner-right" class="bar-time"></span>
+            </div>
+            <span id="nerve-values" class="bar-ratio">0 / 100</span>
+          </div>
+          <div class="bar-row" data-bar="health">
+            <div class="bar-track">
+              <div id="health-fill" class="bar-fill bar-fill-health" style="width: 0%"></div>
+              <span class="bar-name">Health</span>
+              <span id="health-inner-right" class="bar-time"></span>
+            </div>
+            <span id="health-values" class="bar-ratio">0 / 100</span>
+          </div>
+          <div class="bar-row" data-bar="happiness">
+            <div class="bar-track">
+              <div id="happiness-fill" class="bar-fill bar-fill-happiness" style="width: 0%"></div>
+              <span class="bar-name">Happiness</span>
+              <span id="happiness-inner-right" class="bar-time"></span>
+            </div>
+            <span id="happiness-values" class="bar-ratio">0 / 100</span>
+          </div>
+        </section>
+
+        <div class="split-row">
+          <section class="panel timers-card" aria-label="Cooldowns">
+            <div class="timers-header">
+              <h2 id="timers-heading" class="timers-title">Cooldowns</h2>
+              <span id="timers-count" class="timers-count">0 active</span>
+            </div>
+            <ul id="timers-list" class="timers-list"></ul>
+            <p id="timers-empty" class="timers-empty hidden"></p>
+          </section>
+
+          <section class="panel timers-card companion-timers-card" aria-label="Companion Timers">
+            <div class="timers-header">
+              <span
+                id="companion-heading"
+                class="timers-title companion-link"
+                role="link"
+                tabindex="0"
+                title="Open Companion on MeowStreets"
+              >
+                Companion
+              </span>
+              <span id="companion-badge" class="companion-badge">waiting</span>
+            </div>
+            <p id="companion-errand" class="companion-errand hidden"></p>
+            <div id="companion-trio" class="companion-trio hidden">
+              <div id="companion-meal-cell" class="trio-cell">
+                <span class="trio-label">Meal</span>
+                <span id="companion-meal" class="trio-value">–</span>
+              </div>
+              <div id="companion-play-cell" class="trio-cell">
+                <span class="trio-label">Play</span>
+                <span id="companion-play" class="trio-value">–</span>
+              </div>
+              <div id="companion-groom-cell" class="trio-cell">
+                <span class="trio-label">Groom</span>
+                <span id="companion-groom" class="trio-value">–</span>
+              </div>
+            </div>
+            <div id="companion-feed" class="companion-feed hidden">
+              <div class="feed-head">
+                <span>Feed by</span>
+                <span id="companion-feed-time" class="feed-time"></span>
+              </div>
+              <div class="feed-track"><div id="companion-feed-fill" class="feed-fill"></div></div>
+            </div>
+            <p id="companion-empty" class="timers-empty hidden">No companion</p>
+          </section>
+        </div>
+
+        <footer class="footer-bar">
+          <span id="last-updated" class="last-updated">Never updated</span>
+          <button id="refresh-btn" class="refresh-btn" type="button">
+            <span id="refresh-icon" class="refresh-icon" aria-hidden="true">↻</span>
+            <span id="refresh-label">Refresh</span>
+          </button>
+        </footer>
+      </main>
+
+      <section id="settings-view" class="panel settings-view hidden" aria-label="MEWTOOTH Settings">
+        <div class="settings-header">
+          <h2 class="settings-title">MEWTOOTH Settings</h2>
+          <button id="back-to-tracker-btn" class="settings-back-btn" type="button">
+            ← Back
+          </button>
+        </div>
+
+        <label for="popup-api-key-input" class="settings-label">
+          Self Level API Key (stored locally only)
+        </label>
+        <input
+          id="popup-api-key-input"
+          class="settings-input"
+          type="password"
+          placeholder="Paste API key"
+          autocomplete="off"
+        />
+
+        <div class="settings-actions">
+          <button id="popup-save-key-btn" class="settings-btn primary" type="button">
+            Save Key
+          </button>
+          <button id="popup-clear-key-btn" class="settings-btn" type="button">
+            Clear Key
+          </button>
+        </div>
+
+        <p id="popup-settings-msg" class="settings-msg" role="status"></p>
+      </section>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

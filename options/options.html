@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MEWTOOTH Settings</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0f131a;
+      color: #eef2f7;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+    }
+    .box {
+      max-width: 460px;
+      background: #161c26;
+      border: 1px solid #2a3446;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: #e59a4c;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: #9aa7bd;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      background: #0f131a;
+      color: #eef2f7;
+      border: 1px solid #39475e;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid #39475e;
+      background: #1d2533;
+      color: #eef2f7;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      border-color: #e59a4c;
+      color: #e59a4c;
+    }
+    button:hover {
+      border-color: #55698a;
+    }
+    button.primary:hover {
+      background: rgba(229, 154, 76, 0.12);
+    }
+    .msg {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #4ecdc4;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>MEWTOOTH Settings</h1>
+    <label for="api-key-input">API Key (stored locally only)</label>
+    <input id="api-key-input" type="password" placeholder="Paste API key" autocomplete="off" />
+
+    <div class="row">
+      <button id="btn-save-key" class="primary" type="button">Save Key</button>
+      <button id="btn-clear-key" type="button">Clear Key</button>
+    </div>
+    <div id="status-msg" class="msg"></div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

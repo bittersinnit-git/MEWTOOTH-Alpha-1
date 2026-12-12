@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "MEWTOOTH Alpha",
+  "version": "0.1.5",
+  "description": "MeowStreets status, vital bars, cooldowns, and companion timers.",
+  "icons": {
+    "48": "assets/icons/mewtooth-icon-48.png",
+    "96": "assets/icons/mewtooth-icon-96.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "MEWTOOTH",
+    "default_icon": {
+      "16": "assets/icons/mewtooth-icon-16.png",
+      "32": "assets/icons/mewtooth-icon-32.png",
+      "48": "assets/icons/mewtooth-icon-48.png",
+      "96": "assets/icons/mewtooth-icon-96.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "background/service-worker.js"
+    ],
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://meowstreets.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{8f4b2c1a-7d3e-4e9b-a1c5-9f0e2d6b4a8e}",
+      "strict_min_version": "112.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
